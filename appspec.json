@@ -1,33 +1,55 @@
 {
+  "version": "1.2",
   "settings": [
 	{
-      "id": "retdata",
-      "name": "Output data specification.",
-      "description": "Select if you want to output/pass on the full input data set or only the flight locations (ground speed above antimode). Note that this App works properly only if GPS ground.speed is available in your data set.",
-      "defaultValue": "all",
-      "type": "RADIOBUTTONS",
-      "options": [
-        {
-          "value": "all",
-          "displayText": "all data"
-        },
-		        {
-          "value": "flight",
-          "displayText": "only flight locations"
-        }
-      ]
-	}
+  "id": "retdata",
+  "name": "Output data specification",
+  "description": "Choose whether to output the full input dataset or only flight locations, defined as locations with ground speed above the estimated antimode.",
+  "defaultValue": "all",
+  "type": "RADIOBUTTONS",
+  "options": [
+    {
+      "value": "all",
+      "displayText": "All data"
+    },
+    {
+      "value": "flight",
+      "displayText": "Only flight locations"
+    }
+  ]
+},
+{
+  "id": "speed_calc",
+  "name": "Ground speed calculation",
+  "description": "If the dataset does not contain ground speed, choose whether to calculate it as the distance between consecutive locations divided by the time between them using move2::mt_speed().",
+  "defaultValue": "yes",
+  "type": "RADIOBUTTONS",
+  "options": [
+    {
+      "value": "yes",
+      "displayText": "Yes"
+    },
+    {
+      "value": "no",
+      "displayText": "No"
+    }
+  ]
+}
+      
   ],
   "dependencies": {
     "R": [
       {
-        "name": "move"
+        "name": "move2"
       },
 	  {
-        "name": "foreach"
+        "name": "sf"
       },
 	  {
         "name": "multimode"
+      },
+	  {
+        "name": "units"
       }
     ]
   },
@@ -52,7 +74,17 @@
       "orcid": "0000-0003-0193-1563",
       "affiliation": "Max-Planck-Institute of Animal Behavior",
       "affiliationRor": "https://ror.org/026stee22"
-    }
+    },
+    {
+      "firstName": "Nafiseh",
+      "middleInitials": null,
+      "lastName": "Tavakol",
+      "email": "ntavakol@ab.mpg.de",
+      "roles": ["contributor"],
+      "orcid": "0000-0003-3674-4784",
+      "affiliation": "Max-Planck-Institute of Animal Behavior",
+      "affiliationRor": "https://ror.org/026stee22"
+}
   ],
   "documentation" : {
     "url": "https://github.com/movestore/Flight-Speed-Estimation/blob/main/README.md"
